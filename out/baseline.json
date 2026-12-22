@@ -2,50 +2,60 @@
   "summary": {
     "num_samples": 6,
     "avg_wer": 0.0333,
-    "avg_rtf": 0.1211,
-    "avg_latency_ms": 812.34
+    "avg_rtf": 0.1477,
+    "avg_latency_ms": 975.75
+  },
+  "config": {
+    "asr_backend": "faster-whisper",
+    "asr_model": "tiny",
+    "manifest": "eval/manifest.jsonl"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-26.7.3-x86_64-i386-64bit-Mach-O",
+    "machine": "x86_64"
   },
   "results": [
     {
       "audio": "eval/audio/sample1.wav",
       "wer": 0.0,
-      "rtf": 0.1161,
-      "latency_ms_total": 670.93,
+      "rtf": 0.1602,
+      "latency_ms_total": 925.53,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample2.wav",
       "wer": 0.0,
-      "rtf": 0.1069,
-      "latency_ms_total": 504.77,
+      "rtf": 0.19,
+      "latency_ms_total": 897.47,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample3.wav",
       "wer": 0.0,
-      "rtf": 0.1615,
-      "latency_ms_total": 577.29,
+      "rtf": 0.1488,
+      "latency_ms_total": 531.98,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample4.wav",
       "wer": 0.0,
-      "rtf": 0.1353,
-      "latency_ms_total": 619.35,
+      "rtf": 0.1562,
+      "latency_ms_total": 714.92,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample5.wav",
       "wer": 0.0,
-      "rtf": 0.1061,
-      "latency_ms_total": 618.71,
+      "rtf": 0.1189,
+      "latency_ms_total": 693.05,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/conversation1.wav",
       "wer": 0.2,
-      "rtf": 0.101,
-      "latency_ms_total": 1882.98,
+      "rtf": 0.1121,
+      "latency_ms_total": 2091.54,
       "num_segments": 2
     }
   ]

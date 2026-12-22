@@ -26,13 +26,19 @@
   ],
   "summary": "Hey, did you finish the latency report for the voice pipeline? Yes, I measured it, the real-time factor is below one on CPU. Great, please add the evil results to the read me and push the repo.",
   "metrics": {
-    "latency_ms_total": 2114.8,
-    "latency_ms_load": 14.24,
-    "latency_ms_vad": 2.29,
-    "latency_ms_asr": 2097.52,
-    "latency_ms_diarize": 0.02,
-    "rtf": 0.1134,
+    "latency_ms_total": 1926.94,
+    "latency_ms_load": 12.9,
+    "latency_ms_vad": 1.68,
+    "latency_ms_asr": 1911.63,
+    "latency_ms_diarize": 0.03,
+    "rtf": 0.1033,
     "num_segments": 2,
     "num_speech_regions": 3
+  },
+  "config": {
+    "asr_backend": "faster-whisper",
+    "asr_model": "tiny",
+    "silero_vad": false,
+    "pyannote": false
   }
 }

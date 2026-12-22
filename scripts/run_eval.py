@@ -2,7 +2,9 @@
 from __future__ import annotations
 import argparse
 import json
+import platform
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +45,7 @@ def main():
         sample_wer = float(calc_wer(ref, hyp)) if ref else None
         results.append({
             "audio": row["audio"],
-            "wer": sample_wer,
+            "wer": round(sample_wer, 6) if sample_wer is not None else None,
             "rtf": pred["metrics"]["rtf"],
             "latency_ms_total": pred["metrics"]["latency_ms_total"],
             "num_segments": pred["metrics"]["num_segments"],
@@ -57,7 +59,20 @@ def main():
         "avg_rtf": round(sum(rtf_vals) / len(rtf_vals), 4) if rtf_vals else None,
         "avg_latency_ms": round(sum(r["latency_ms_total"] for r in results) / len(results), 2) if results else None,
     }
-    out = {"summary": summary, "results": results}
+    out = {
+        "summary": summary,
+        "config": {
+            "asr_backend": args.asr,
+            "asr_model": args.asr_model,
+            "manifest": args.manifest,
+        },
+        "environment": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "machine": platform.machine(),
+        },
+        "results": results,
+    }
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2))

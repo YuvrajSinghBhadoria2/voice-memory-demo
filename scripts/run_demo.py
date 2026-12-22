@@ -28,11 +28,26 @@ def main():
         prefer_pyannote=args.pyannote,
     )
     result = pipe.process(args.audio)
+    result["config"] = {
+        "asr_backend": args.asr,
+        "asr_model": args.asr_model,
+        "silero_vad": args.silero_vad,
+        "pyannote": args.pyannote,
+    }
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False))
-    print(json.dumps({"out": str(out), "metrics": result["metrics"], "transcript_preview": result["transcript"][:120]}, indent=2))
+
+    m = result["metrics"]
+    print(json.dumps({
+        "out": str(out),
+        "transcript_preview": result["transcript"][:120],
+        "num_segments": m["num_segments"],
+        "rtf": m["rtf"],
+        "latency_ms_total": m["latency_ms_total"],
+        "latency_ms": {k: v for k, v in m.items() if k.startswith("latency_ms_")},
+    }, indent=2))
 
 
 if __name__ == "__main__":
