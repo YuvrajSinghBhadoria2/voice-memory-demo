@@ -1,0 +1,31 @@
+{
+  "audio_path": "eval/audio/sample1.wav",
+  "audio_duration_s": 5.778,
+  "transcript": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.7776875,
+      "text": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
+      "speaker": "SPEAKER_00"
+    }
+  ],
+  "action_items": [
+    {
+      "speaker": "SPEAKER_00",
+      "text": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
+      "start": 0.0,
+      "end": 5.7776875
+    }
+  ],
+  "summary": "Hey team, let's review! you the action items from today. I will send the update.",
+  "metrics": {
+    "latency_ms_total": 3761.09,
+    "latency_ms_load": 1109.06,
+    "latency_ms_vad": 1.1,
+    "latency_ms_asr": 2650.51,
+    "latency_ms_diarize": 0.01,
+    "rtf": 0.651,
+    "num_segments": 1
+  }
+}

@@ -1,0 +1,5 @@
+{"audio":"eval/audio/sample1.wav","ref_text":"Hey team, let's review the action items from today. I will send the updated proposal by Friday."}
+{"audio":"eval/audio/sample2.wav","ref_text":"The latency numbers look good, but we need to check the regression gate before release."}
+{"audio":"eval/audio/sample3.wav","ref_text":"Can you summarize the meeting notes and share them with the engineering group?"}
+{"audio":"eval/audio/sample4.wav","ref_text":"We should add a fallback path so the service stays reliable when the model times out."}
+{"audio":"eval/audio/sample5.wav","ref_text":"Action item for Alex, run the evaluation harness and report the word error rate and real time factor."}

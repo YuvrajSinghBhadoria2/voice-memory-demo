@@ -1,0 +1,45 @@
+{
+  "summary": {
+    "num_samples": 5,
+    "avg_wer": 0.2595,
+    "avg_rtf": 0.4293,
+    "avg_latency_ms": 2102.52
+  },
+  "results": [
+    {
+      "audio": "eval/audio/sample1.wav",
+      "wer": 0.23529411764705882,
+      "rtf": 0.4393,
+      "latency_ms_total": 2538.16,
+      "num_segments": 1
+    },
+    {
+      "audio": "eval/audio/sample2.wav",
+      "wer": 0.2,
+      "rtf": 0.4224,
+      "latency_ms_total": 1995.12,
+      "num_segments": 1
+    },
+    {
+      "audio": "eval/audio/sample3.wav",
+      "wer": 0.15384615384615385,
+      "rtf": 0.4314,
+      "latency_ms_total": 1542.48,
+      "num_segments": 1
+    },
+    {
+      "audio": "eval/audio/sample4.wav",
+      "wer": 0.375,
+      "rtf": 0.431,
+      "latency_ms_total": 1972.69,
+      "num_segments": 1
+    },
+    {
+      "audio": "eval/audio/sample5.wav",
+      "wer": 0.3333333333333333,
+      "rtf": 0.4226,
+      "latency_ms_total": 2464.14,
+      "num_segments": 1
+    }
+  ]
+}
