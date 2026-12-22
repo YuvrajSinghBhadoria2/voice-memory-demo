@@ -3,3 +3,4 @@
 {"audio":"eval/audio/sample3.wav","ref_text":"Can you summarize the meeting notes and share them with the engineering group?"}
 {"audio":"eval/audio/sample4.wav","ref_text":"We should add a fallback path so the service stays reliable when the model times out."}
 {"audio":"eval/audio/sample5.wav","ref_text":"Action item for Alex, run the evaluation harness and report the word error rate and real time factor."}
+{"audio":"eval/audio/conversation1.wav","ref_text":"Hey, did you finish the latency report for the voice pipeline? Yes, I measured it. The real time factor is below one on CPU. Great. Please add the eval results to the readme and push the repo. Sure. I will also add a regression baseline so we catch accuracy drops."}

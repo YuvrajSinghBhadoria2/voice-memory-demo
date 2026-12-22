@@ -1,31 +1,38 @@
 {
-  "audio_path": "eval/audio/sample1.wav",
-  "audio_duration_s": 5.778,
-  "transcript": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
+  "audio_path": "eval/audio/conversation1.wav",
+  "audio_duration_s": 18.651,
+  "transcript": "Hey, did you finish the latency report for the voice pipeline? Yes, I measured it, the real-time factor is below one on CPU. Great, please add the evil results to the read me and push the repo. Sure, I will also add a regression baseline so we catch accuracy drops.",
   "segments": [
     {
       "start": 0.0,
-      "end": 5.7776875,
-      "text": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
+      "end": 9.1,
+      "text": "Hey, did you finish the latency report for the voice pipeline? Yes, I measured it, the real-time factor is below one on CPU.",
       "speaker": "SPEAKER_00"
+    },
+    {
+      "start": 9.6,
+      "end": 18.651375,
+      "text": "Great, please add the evil results to the read me and push the repo. Sure, I will also add a regression baseline so we catch accuracy drops.",
+      "speaker": "SPEAKER_01"
     }
   ],
   "action_items": [
     {
-      "speaker": "SPEAKER_00",
-      "text": "Hey team, let's review! you the action items from today. I will send the update. updated proposal by Friday. Bye-bye.",
-      "start": 0.0,
-      "end": 5.7776875
+      "speaker": "SPEAKER_01",
+      "text": "Great, please add the evil results to the read me and push the repo. Sure, I will also add a regression baseline so we catch accuracy drops.",
+      "start": 9.6,
+      "end": 18.651375
     }
   ],
-  "summary": "Hey team, let's review! you the action items from today. I will send the update.",
+  "summary": "Hey, did you finish the latency report for the voice pipeline? Yes, I measured it, the real-time factor is below one on CPU. Great, please add the evil results to the read me and push the repo.",
   "metrics": {
-    "latency_ms_total": 3761.09,
-    "latency_ms_load": 1109.06,
-    "latency_ms_vad": 1.1,
-    "latency_ms_asr": 2650.51,
-    "latency_ms_diarize": 0.01,
-    "rtf": 0.651,
-    "num_segments": 1
+    "latency_ms_total": 2114.8,
+    "latency_ms_load": 14.24,
+    "latency_ms_vad": 2.29,
+    "latency_ms_asr": 2097.52,
+    "latency_ms_diarize": 0.02,
+    "rtf": 0.1134,
+    "num_segments": 2,
+    "num_speech_regions": 3
   }
 }

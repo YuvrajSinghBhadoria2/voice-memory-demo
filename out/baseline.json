@@ -1,45 +1,52 @@
 {
   "summary": {
-    "num_samples": 5,
-    "avg_wer": 0.2595,
-    "avg_rtf": 0.4293,
-    "avg_latency_ms": 2102.52
+    "num_samples": 6,
+    "avg_wer": 0.0333,
+    "avg_rtf": 0.1214,
+    "avg_latency_ms": 805.25
   },
   "results": [
     {
       "audio": "eval/audio/sample1.wav",
-      "wer": 0.23529411764705882,
-      "rtf": 0.4393,
-      "latency_ms_total": 2538.16,
+      "wer": 0.0,
+      "rtf": 0.1213,
+      "latency_ms_total": 700.72,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample2.wav",
-      "wer": 0.2,
-      "rtf": 0.4224,
-      "latency_ms_total": 1995.12,
+      "wer": 0.0,
+      "rtf": 0.1229,
+      "latency_ms_total": 580.29,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample3.wav",
-      "wer": 0.15384615384615385,
-      "rtf": 0.4314,
-      "latency_ms_total": 1542.48,
+      "wer": 0.0,
+      "rtf": 0.1654,
+      "latency_ms_total": 591.4,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample4.wav",
-      "wer": 0.375,
-      "rtf": 0.431,
-      "latency_ms_total": 1972.69,
+      "wer": 0.0,
+      "rtf": 0.1153,
+      "latency_ms_total": 527.57,
       "num_segments": 1
     },
     {
       "audio": "eval/audio/sample5.wav",
-      "wer": 0.3333333333333333,
-      "rtf": 0.4226,
-      "latency_ms_total": 2464.14,
+      "wer": 0.0,
+      "rtf": 0.1066,
+      "latency_ms_total": 621.38,
       "num_segments": 1
+    },
+    {
+      "audio": "eval/audio/conversation1.wav",
+      "wer": 0.2,
+      "rtf": 0.0971,
+      "latency_ms_total": 1810.15,
+      "num_segments": 2
     }
   ]
 }

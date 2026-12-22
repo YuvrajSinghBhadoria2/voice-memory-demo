@@ -1,0 +1,29 @@
+{
+  "ref_text": "Hey, did you finish the latency report for the voice pipeline? Yes, I measured it. The real time factor is below one on CPU. Great. Please add the eval results to the readme and push the repo. Sure. I will also add a regression baseline so we catch accuracy drops.",
+  "turns": [
+    {
+      "speaker": "Samantha",
+      "start": 0.0,
+      "end": 3.69525,
+      "text": "Hey, did you finish the latency report for the voice pipeline?"
+    },
+    {
+      "speaker": "Alex",
+      "start": 4.29525,
+      "end": 9.0925625,
+      "text": "Yes, I measured it. The real time factor is below one on CPU."
+    },
+    {
+      "speaker": "Samantha",
+      "start": 9.6925625,
+      "end": 13.3603125,
+      "text": "Great. Please add the eval results to the readme and push the repo."
+    },
+    {
+      "speaker": "Alex",
+      "start": 13.960312499999999,
+      "end": 18.651374999999998,
+      "text": "Sure. I will also add a regression baseline so we catch accuracy drops."
+    }
+  ]
+}

@@ -3,12 +3,27 @@ import numpy as np
 from .types import Segment
 
 
-class SingleSpeakerDiarizer:
-    """Fallback diarizer: assigns all speech to SPEAKER_00."""
+class HeuristicDiarizer:
+    """Fallback diarizer: assigns speakers by alternating on pause gaps.
+
+    This is a lightweight heuristic (no speaker embeddings). It splits turns
+    when the gap between speech segments exceeds `turn_gap_s` and alternates
+    speaker labels. Good enough for a runnable demo; use pyannote for real DER.
+    """
+
+    def __init__(self, turn_gap_s: float = 0.5):
+        self.turn_gap_s = turn_gap_s
 
     def diarize(self, audio: np.ndarray, sr: int, speech_segments: list[Segment]) -> list[Segment]:
-        for s in speech_segments:
-            s.speaker = "SPEAKER_00"
+        if not speech_segments:
+            return speech_segments
+        speaker_idx = 0
+        speech_segments[0].speaker = f"SPEAKER_{speaker_idx:02d}"
+        for prev, seg in zip(speech_segments, speech_segments[1:]):
+            gap = seg.start - prev.end
+            if gap >= self.turn_gap_s:
+                speaker_idx = 1 - speaker_idx  # alternate (2-speaker heuristic)
+            seg.speaker = f"SPEAKER_{speaker_idx:02d}"
         return speech_segments
 
 
@@ -45,4 +60,4 @@ def build_diarizer(prefer_pyannote: bool = False):
             return PyannoteDiarizer()
         except Exception:
             pass
-    return SingleSpeakerDiarizer()
+    return HeuristicDiarizer()

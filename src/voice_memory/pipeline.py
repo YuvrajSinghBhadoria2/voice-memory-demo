@@ -1,6 +1,5 @@
 from __future__ import annotations
 import time
-from dataclasses import asdict
 import numpy as np
 
 from .audio import load_audio, chunk_audio
@@ -32,21 +31,37 @@ class VoiceMemoryPipeline:
         audio, sr = load_audio(audio_path)
         t_load = time.perf_counter()
 
-        speech_segments: list[Segment] = []
-        asr_time = 0.0
+        # 1) VAD: collect speech regions using small frames, then merge contiguous speech
+        speech_regions: list[tuple[float, float]] = []
         vad_time = 0.0
-        for start, end, chunk in chunk_audio(audio, sr, self.chunk_ms, self.overlap_ms):
+        vad_chunk_ms = 400
+        vad_overlap_ms = 100
+        for start, end, chunk in chunk_audio(audio, sr, vad_chunk_ms, vad_overlap_ms):
             tv0 = time.perf_counter()
             is_speech = self.vad.is_speech(chunk, sr)
             vad_time += time.perf_counter() - tv0
             if not is_speech:
                 continue
+            if speech_regions and start <= speech_regions[-1][1] + 0.2:
+                speech_regions[-1] = (speech_regions[-1][0], max(speech_regions[-1][1], end))
+            else:
+                speech_regions.append((start, end))
+
+        # 2) ASR: transcribe each speech region
+        speech_segments: list[Segment] = []
+        asr_time = 0.0
+        for start, end in speech_regions:
+            i0, i1 = int(start * sr), int(end * sr)
+            region = audio[i0:i1]
+            if len(region) == 0:
+                continue
             ta0 = time.perf_counter()
-            text = self.asr.transcribe(chunk, sr)
+            text = self.asr.transcribe(region, sr)
             asr_time += time.perf_counter() - ta0
             if text:
                 speech_segments.append(Segment(start=start, end=end, text=text))
 
+        # 3) Diarization
         td0 = time.perf_counter()
         speech_segments = self.diarizer.diarize(audio, sr, speech_segments)
         diarize_time = time.perf_counter() - td0
@@ -73,5 +88,6 @@ class VoiceMemoryPipeline:
                 "latency_ms_diarize": round(diarize_time * 1000, 2),
                 "rtf": round(total / audio_dur, 4) if audio_dur else None,
                 "num_segments": len(merged),
+                "num_speech_regions": len(speech_regions),
             },
         }
