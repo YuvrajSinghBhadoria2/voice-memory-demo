@@ -19,19 +19,19 @@ From `out/eval.json`:
 |---|---:|
 | Samples | 6 |
 | Avg WER | 0.0333 |
-| Avg RTF | 0.1214 |
-| Avg end-to-end latency | 805.25 ms |
+| Avg RTF | 0.1211 |
+| Avg end-to-end latency | 812.34 ms |
 
 Per-sample:
 
 | Audio | WER | RTF | Latency (ms) | Segments |
 |---|---:|---:|---:|---:|
-| sample1.wav | 0.0000 | 0.1213 | 700.72 | 1 |
-| sample2.wav | 0.0000 | 0.1229 | 580.29 | 1 |
-| sample3.wav | 0.0000 | 0.1654 | 591.40 | 1 |
-| sample4.wav | 0.0000 | 0.1153 | 527.57 | 1 |
-| sample5.wav | 0.0000 | 0.1066 | 621.38 | 1 |
-| conversation1.wav (2-speaker) | 0.2000 | 0.0971 | 1810.15 | 2 |
+| sample1.wav | 0.0000 | 0.1161 | 670.93 | 1 |
+| sample2.wav | 0.0000 | 0.1069 | 504.77 | 1 |
+| sample3.wav | 0.0000 | 0.1615 | 577.29 | 1 |
+| sample4.wav | 0.0000 | 0.1353 | 619.35 | 1 |
+| sample5.wav | 0.0000 | 0.1061 | 618.71 | 1 |
+| conversation1.wav (2-speaker) | 0.2000 | 0.1010 | 1882.98 | 2 |
 
 > Notes: this is a small clean-speech baseline (synthetic TTS, not noisy real-world conversation). For stronger numbers, run with `--silero-vad --pyannote` and a labeled real-conversation set (add `ref_rttm` for DER).
 
