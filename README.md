@@ -89,6 +89,16 @@ python scripts/run_eval.py \
 
 GitHub Actions runs unit tests + eval + regression gate on every push (`.github/workflows/ci.yml`). This mirrors the "offline eval + CI regression gate" pattern used in production inference systems: measure, compare to baseline, fail on regression.
 
+## Real-human sanity check (measured, not redistributed)
+
+To validate on real spontaneous speech (not synthetic TTS), I ran the same pipeline on a 27s clip from a real two-person American English conversation (Spirelight / SpeechDataAI `american-english-speech-dataset`, sample eval license; audio not redistributed in this repo).
+
+- Source (public sample): `SpeechDataAI/american-english-speech-dataset`, `conversation/american-english-conversation-02.flac` (speaker 1 channel, 278s–305s)
+- Reference: dataset machine transcript (word-level timestamps; not human-verified) — WER is therefore an approximate indicator
+- Result (faster-whisper tiny, CPU, energy-VAD): **WER 0.4561** (noisy ref), **RTF 0.1548**, **e2e latency 4179.74 ms**, 5 segments
+
+This confirms the pipeline runs on real human conversational speech end-to-end; the higher WER vs clean TTS reflects spontaneous disfluencies + machine-reference noise + tiny model + no Silero/pyannote tuning. Production next step: run on a human-labeled noisy conversation set with Silero VAD + pyannote diarization and report DER.
+
 ## Demo output (shape)
 
 ```json
